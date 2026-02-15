@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-mikrotik"
+version = "0.1.0"
+description = "MCP Server for Mikrotik RouterOS 7 management"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "MCP Mikrotik", email = "mcp@example.com" }
+]
+license = { text = "MIT" }
+dependencies = [
+    "mcp>=0.9.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-mock>=3.12.0",
+    "pytest-cov>=4.1.0",
+    "respx>=0.20.0",
+    "black>=24.0.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+    "types-httpx>=0.24.0",
+]
+
+[tool.hatch.build]
+packages = ["src/mcp_mikrotik"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_mikrotik"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
